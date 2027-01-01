@@ -1,13 +1,9 @@
-import express, { type Express, type Request, type Response } from "express";
+import app from "./app.js";
+import dotenv from "dotenv";
+dotenv.config({});
 
-const app: Express = express();
+const PORT: number = Number(process.env.PORT) || 3000;
 
-app.route("/health").get((req: Request, res: Response) => {
-  res.status(200).json({
-    message: "Server is up and running",
-  });
-});
-
-app.listen(3000, () => {
-  console.log(`App is running on port 3000`);
+app.listen(PORT, () => {
+  console.log(`App is running on port ${PORT}`);
 });
